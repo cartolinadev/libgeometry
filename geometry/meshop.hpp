@@ -412,6 +412,9 @@ struct ObjMaterial {
     ObjMaterial() = default;
     ObjMaterial(const std::string &lib) : libs{lib} {}
     ObjMaterial(const char *lib) : libs{lib} {}
+    ObjMaterial(const std::vector<std::string> & libs,
+                const std::vector<std::string> & names )
+        :libs(libs), names(names) {}
 
     std::string name(std::size_t index) const;
 };
@@ -453,7 +456,7 @@ void saveAsObj(const Mesh::pointer &mesh, std::ostream &os
                , bool setFormat = true);
 
 void saveAsObj(const Mesh &mesh, std::ostream &out
-               , const ObjMaterial &mtl
+, const ObjMaterial &mtl
                , const boost::filesystem::path &filepath
                , const ObjStreamSetup &streamSetup);
 
