@@ -89,6 +89,16 @@ struct Face {
                                 , vertices[c] - vertices[b]));
     }
 
+    /* Calculate normal and area of the face.*/
+    void normalAndArea(const math::Points3 &vertices,
+                       math::Point3 normal, double & area) const {
+
+        auto cp = math::crossProduct(vertices[b] - vertices[a],
+                           vertices[c] - vertices[b]);
+
+        area = 0.5 * norm_2(cp); normal = math::normalize(cp);
+    }
+
     void clear() {
         a = b = c = 0;
         ta = tb = tc = 0;
@@ -120,7 +130,10 @@ struct Mesh {
     std::vector <int> vertecesClass;
     math::Points3 vertices;
 
-    /** per-vertex texture coordinates */
+    /** per-vertex normals, empty if not present. */
+    math::Points3 normals;
+
+    /** per-vertex texture coordinates, empty if not present. */
     math::Points2 tCoords;
 
     /** Faces (triplets of indices to vertices and texture coordinates) */
@@ -234,6 +247,9 @@ struct Mesh {
     /** Calculate volume of a watertight mesh.
     */
     double volume() const;
+
+    bool isTextured() const { return ! tCoords.empty(); }
+    bool hasNormals() const { return ! normals.empty(); }
 };
 
 // inlines

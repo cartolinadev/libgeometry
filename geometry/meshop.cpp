@@ -671,6 +671,28 @@ Mesh::pointer removeIsolatedVertices( const Mesh& imesh )
     return pmesh;
 }
 
+void estimateNormals(Mesh &mesh) {
+
+    // initialize normals with zero values
+    mesh.normals = std::vector<math::Point3>(mesh.vertices.size());
+
+    for (auto face: mesh.faces) {
+
+        math::Point3 normal;
+        double area;
+
+        face.normalAndArea(mesh.vertices, normal, area);
+        auto contrib = normal * area;
+
+        mesh.normals[face.a] += contrib;
+        mesh.normals[face.b] += contrib;
+        mesh.normals[face.c] += contrib;
+    }
+
+    for (auto& normal: mesh.normals) {
+        normal = math::normalize(normal);
+    }
+}
 
 Mesh::pointer refine( const Mesh & omesh, unsigned int maxFacesCount)
 {

@@ -24,7 +24,7 @@
  * POSSIBILITY OF SUCH DAMAGE.
  */
 /**
- * @file math.hpp
+ * @file meshop.hpp
  * @author Vaclav Blazek <vaclav.blazek@citationtech.net>
  *
  * 3D mesh operations
@@ -235,6 +235,12 @@ Mesh::pointer simplifyToError(const Mesh &mesh, double maxErr
     UTILITY_FUNCTION_ERROR("Error-based mesh simplification is available only when compiled with OpenMesh>=6.")
 #endif
     ;
+
+/**
+ * @brief Estimates vertex normals, as weighted averages of normals of adjacent
+ *  faces. The normals are written in place.
+ */
+void estimateNormals(Mesh &mesh);
 
 /** Refines mesh. Longest edges are splitted until certain amount of faces is reached
  *
