@@ -31,10 +31,12 @@
 #include <boost/archive/binary_oarchive.hpp>
 
 #include <dbglog/dbglog.hpp>
+#include <utility/expect.hpp>
 
 #include "mesh.hpp"
 
-namespace fs = boost::filesystem;
+//namespace fs = boost::filesystem;
+namespace ut = utility;
 
 
 namespace geometry {
@@ -169,6 +171,20 @@ math::Point3 Mesh::barycenter(const Face &face) const
         , (va(1) + vb(1) + vc(1)) / 3.0
         , (va(2) + vb(2) + vc(2)) / 3.0
     };
+}
+
+math::Extents3 Mesh::extents() const {
+
+    math::Extents3 extents;
+
+    ut::expect(!vertices.empty(), "Extents not defined for an empty mesh.");
+
+    extents.ll = extents.ur = vertices[0];
+
+    for (const auto & v: vertices)
+        math::update(extents, v);
+
+    return extents;
 }
 
 namespace

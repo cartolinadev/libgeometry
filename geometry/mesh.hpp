@@ -250,6 +250,9 @@ struct Mesh {
 
     bool isTextured() const { return ! tCoords.empty(); }
     bool hasNormals() const { return ! normals.empty(); }
+
+    /** Calculate 3D extents of the mesh. */
+    math::Extents3 extents() const;
 };
 
 // inlines
