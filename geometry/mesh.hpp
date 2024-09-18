@@ -91,9 +91,9 @@ struct Face {
 
     /* Calculate normal and area of the face.*/
     void normalAndArea(const math::Points3 &vertices,
-                       math::Point3 normal, double & area) const {
+                       math::Point3& normal, double& area) const {
 
-        auto cp = math::crossProduct(vertices[b] - vertices[a],
+        math::Point3 cp = math::crossProduct(vertices[b] - vertices[a],
                            vertices[c] - vertices[b]);
 
         area = 0.5 * norm_2(cp); normal = math::normalize(cp);

@@ -156,7 +156,12 @@ void saveAsObj(const Mesh &mesh, std::ostream &out
         out << "vt " << tCoord(0) << ' ' << tCoord(1) << '\n';
     }
 
-    const bool textured(!mesh.tCoords.empty());
+    for (const auto& vn: mesh.normals) {
+        out << "vn " << vn(0) << ' ' << vn(1) << ' ' << vn(2) << '\n';
+    }
+
+    const bool isTextured(mesh.isTextured());
+    const bool hasNormals(mesh.hasNormals());
 
     unsigned int currentImageId(static_cast<unsigned int>(-1));
 
@@ -182,7 +187,23 @@ void saveAsObj(const Mesh &mesh, std::ostream &out
             currentImageId = face.imageId;
         }
 
-        if (textured) {
+        out << "f";
+
+        out << " " << face.a + 1;
+        if (isTextured) out << "/" << face.ta + 1;
+        if (hasNormals) out << "/" << face.a + 1;
+
+        out << " " << face.b + 1;
+        if (isTextured) out << "/" << face.tb + 1;
+        if (hasNormals) out << "/" << face.b + 1;
+
+        out << " " << face.c + 1;
+        if (isTextured) out << "/" << face.tc + 1;
+        if (hasNormals) out << "/" << face.c + 1;
+
+        out << "\n";
+
+        /*if (textured) {
             out << "f " << face.a + 1 << '/' << face.ta + 1 << "/ "
                 << face.b + 1 << '/' << face.tb + 1 << "/ "
                 << face.c + 1 << '/' << face.tc + 1 << "/\n";
@@ -190,7 +211,7 @@ void saveAsObj(const Mesh &mesh, std::ostream &out
             out << "f " << face.a + 1 << ' '
                 << face.b + 1 << ' '
                 << face.c + 1 << "\n";
-        }
+        }*/
     }
 
     if (!out) {
@@ -682,7 +703,7 @@ void estimateNormals(Mesh &mesh) {
         double area;
 
         face.normalAndArea(mesh.vertices, normal, area);
-        auto contrib = normal * area;
+        math::Point3 contrib = normal * area;
 
         mesh.normals[face.a] += contrib;
         mesh.normals[face.b] += contrib;
@@ -691,6 +712,8 @@ void estimateNormals(Mesh &mesh) {
 
     for (auto& normal: mesh.normals) {
         normal = math::normalize(normal);
+
+        LOGONCE(debug) << "Normal: " << normal;
     }
 }
 
