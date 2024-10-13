@@ -144,6 +144,10 @@ struct Mesh {
         return face.normal(vertices);
     }
 
+    void clear() {
+        faces.clear(); tCoords.clear(); normals.clear(); vertices.clear();
+    }
+
     /** Add new face.
      */
     void addFace(math::Points3::size_type a, math::Points3::size_type b
